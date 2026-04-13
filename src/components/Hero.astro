@@ -1,0 +1,116 @@
+<script>
+  import {
+    Scene,
+    PerspectiveCamera,
+    BoxGeometry,
+    MeshBasicMaterial,
+    Mesh,
+    WebGLRenderer
+  } from 'three';
+
+  const scene = new Scene();
+
+  const camera = new PerspectiveCamera(
+    75,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    400
+  );
+
+  camera.position.z = 150;
+  scene.rotation.x = 0.45;
+
+  const red = 0xfe2015;
+  const blue = 0x011da9;
+  const yellow = 0xffc001;
+  const green = 0x069330;
+
+  const cubeWidth = 20;
+  const cubeHeight = 75;
+  const transversalCubeHeight = 83;
+  const cubeDepth = 20;
+
+  const createMaterials = (colors: number[]) =>
+    colors.map(c => new MeshBasicMaterial({ color: c }));
+
+  const geometry1 = new BoxGeometry(cubeWidth, cubeHeight, cubeDepth);
+  const geometry2 = new BoxGeometry(cubeWidth, transversalCubeHeight, cubeDepth);
+  const geometry3 = new BoxGeometry(cubeWidth, transversalCubeHeight, cubeDepth);
+
+  const materials1 = createMaterials([
+    blue,
+    blue,
+    blue,
+    blue,
+    yellow,
+    yellow,
+    green,
+    green
+  ]);
+
+  const materials2 = createMaterials([
+    red,
+    red,
+    blue,
+    blue,
+    yellow,
+    yellow,
+    green,
+    green
+  ]);
+
+  const materials3 = createMaterials([
+    blue,
+    blue,
+    blue,
+    blue,
+    yellow,
+    yellow,
+    red,
+    green
+  ]);
+
+  const cubes = [
+    new Mesh(geometry1, materials1),
+    new Mesh(geometry1, materials1),
+    new Mesh(geometry1, materials1),
+    new Mesh(geometry1, materials1),
+    new Mesh(geometry2, materials2),
+    new Mesh(geometry2, materials2),
+    new Mesh(geometry3, materials3),
+    new Mesh(geometry3, materials3)
+  ];
+
+  scene.add(...cubes);
+
+  const renderer = new WebGLRenderer({ antialias: true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  document.body.appendChild(renderer.domElement);
+
+  const render = (): void => {
+    cubes[0].position.set(-30, 0, 30);
+    cubes[1].position.set(30, 0, 30);
+    cubes[2].position.set(-30, 0, -30);
+    cubes[3].position.set(30, 0, -30);
+
+    cubes[4].position.set(0, 0, 30);
+    cubes[4].rotation.z = 0.73;
+
+    cubes[5].position.set(0, 0, -30);
+    cubes[5].rotation.z = 2.41;
+
+    cubes[6].position.set(-30, 0, 0);
+    cubes[6].rotation.x = 2.41;
+
+    cubes[7].position.set(30, 0, 0);
+    cubes[7].rotation.x = 0.73;
+
+    requestAnimationFrame(render);
+
+    scene.rotation.y += 0.008;
+
+    renderer.render(scene, camera);
+  };
+
+  render();
+</script>
